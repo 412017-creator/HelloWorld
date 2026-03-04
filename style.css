@@ -1,0 +1,118 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --accent-gradient: linear-gradient(to right, #ff9a9e 0%, #fecfef 99%);
+    --text-primary: #555;
+    --text-secondary: #888;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Nunito', sans-serif;
+    background-image: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); /* 換一個更清新的天空藍漸層 */
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+}
+
+/* 背景漂浮圖案 */
+.bg-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* 在卡片後面 */
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    filter: blur(40px);
+    animation: floatShape 20s infinite alternate;
+}
+
+.shape-1 { width: 300px; height: 300px; background: #ff9a9e; top: -50px; left: -50px; }
+.shape-2 { width: 200px; height: 200px; background: #a18cd1; bottom: 50px; right: -50px; animation-duration: 25s; }
+.shape-3 { width: 150px; height: 150px; background: #fbc2eb; top: 50%; left: 50%; animation-duration: 30s; }
+
+@keyframes floatShape {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(30px, 50px) rotate(20deg); }
+}
+
+/* 卡片與按鈕樣式 (保持原樣，微調陰影) */
+.card {
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    text-align: center;
+    backdrop-filter: blur(15px);
+    width: 300px;
+    transition: transform 0.3s ease;
+}
+.card:hover { transform: translateY(-5px); }
+
+.icon-container {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+    /* 預設漂浮動畫 */
+    animation: float 3s ease-in-out infinite; 
+}
+
+/* 切換語言時的 Q 彈特效 */
+.pop-anim {
+    animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 { color: var(--text-primary); margin: 0.5rem 0; font-size: 2rem; }
+p { color: var(--text-secondary); margin-bottom: 2rem; }
+
+.controls { position: absolute; top: -60px; right: 0; }
+select { padding: 8px 15px; border-radius: 20px; border: none; background: rgba(255,255,255,0.8); cursor: pointer; outline: none; }
+
+.warm-btn {
+    background-image: var(--accent-gradient);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -10px rgba(255, 154, 158, 0.5);
+    transition: all 0.2s;
+}
+.warm-btn:active { transform: scale(0.95); }
+
+/* 粒子樣式更新：現在是文字而非圓點 */
+.particle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 20px; /* 控制圖案大小 */
+    user-select: none;
+    z-index: 20;
+}
